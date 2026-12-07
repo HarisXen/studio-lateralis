@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://studiolateralis.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://studiolateralis.com/erga/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://studiolateralis.com/erga/katoikies-me-pisines/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://studiolateralis.com/erga/diamerisma-se-vathia-chromata/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://studiolateralis.com/erga/gino-katafygio/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://studiolateralis.com/ypiresies/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://studiolateralis.com/omada/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://studiolateralis.com/epikoinonia/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
