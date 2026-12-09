@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Lateralis — site styles
+   1. Tokens          5. Home
+   2. Base            6. Υπηρεσίες
+   3. Loader          7. Ομάδα
+   4. Layout & menu   8. Επικοινωνία
+                      9. Responsive (phone)
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  --burgundy: #3e0412;
+  --burgundy-dark: #4e1016;
+  --cream: #f2d7ba;
+  --cream-soft: #e3c7ab;
+  --paper: #f4efe8;
+  --paper-light: #faf7f2;
+  --map-bg: #e4ddd3;
+  --muted: #6b3a3e;
+  --text: #4a2226;
+
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-serif: 'Noto Serif Display', serif;
+  --font-svc: 'Didact Gothic', 'Manrope', sans-serif;
+
+  --header-h: 65px; /* phone top bar */
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+body { margin: 0; background: var(--paper); }
+a { color: var(--cream); text-decoration: none; }
+a:hover { color: #ffffff; }
+
+/* Visible only to search engines and screen readers */
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 3. Loader (intro on first visit) ----------------------------------------- */
+@keyframes ldIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.loader {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper-light);
+  opacity: 0; visibility: hidden;
+  transition: opacity .7s ease, visibility .7s ease;
+}
+html.intro .loader, html.slow .loader { opacity: 1; visibility: visible; }
+.loader__inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.loader__mark, .loader__word { display: block; height: auto; opacity: 0; }
+.loader__mark { width: 150px; animation: ldIn .9s ease .15s forwards; }
+.loader__word { width: 240px; animation: ldIn .9s ease .8s forwards; }
+
+/* 4. Layout & menu --------------------------------------------------------- */
+.shell {
+  min-height: 100vh; display: flex; flex-wrap: wrap;
+  font-family: var(--font-sans); color: var(--cream); background: var(--paper);
+}
+
+.side {
+  flex: 1 1 240px; max-width: 260px; box-sizing: border-box;
+  padding: 56px 28px 32px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 40px;
+  background: var(--burgundy); border-right: 1px solid var(--cream);
+}
+.lg { display: block; width: 200px; }
+.lg-full { display: block; width: 200px; height: auto; }
+.lg-mob { display: none; }
+
+.mnav {
+  display: flex; flex-direction: column; align-items: center; gap: 22px;
+  font-size: 13px; letter-spacing: 0.14em;
+}
+.nl {
+  position: relative; display: inline-block; padding-bottom: 4px; color: var(--cream);
+  transition: transform .35s ease;
+}
+.nl::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left center; transition: transform .4s ease;
+}
+.nl:hover, .nl:focus-visible { transform: translateX(6px); }
+.nl:hover::after, .nl:focus-visible::after, .nl.on::after { transform: scaleX(1); }
+.nl.on { font-weight: 600; }
+
+.sfoot { display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 12px; color: var(--cream-soft); }
+.sfoot__ig { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; color: var(--cream); }
+
+.burger { display: none; }
+.burger .ic-close { display: none; }
+.burger[aria-expanded="true"] .ic-close { display: block; }
+.burger[aria-expanded="true"] .ic-open { display: none; }
+
+/* Main column shared by all pages */
+.main {
+  flex: 999 1 560px; min-width: 0; box-sizing: border-box;
+  background: var(--paper); color: var(--burgundy);
+}
+.eyebrow { font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
+.title { margin: 0; font-family: var(--font-serif); font-weight: 500; font-size: 40px; }
+
+@media (min-width: 820px) {
+  .side { position: sticky; top: 0; height: 100vh; align-self: flex-start; }
+}
+
+/* 5. Home ------------------------------------------------------------------ */
+.home { min-height: 60vh; position: relative; }
+.home__img {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 43.8622%;
+}
+
+/* 6. Υπηρεσίες ------------------------------------------------------------- */
+.services { padding: 48px 40px 56px; display: flex; flex-direction: column; align-items: center; }
+.services__head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: 40px; }
+.services__head .title {
+  font-size: 40px; line-height: 1.15; max-width: 560px; width: 100%; position: relative;
+  text-shadow: 0 1px 3px #00000033;
+}
+
+.svc { position: relative; width: 564px; max-width: 100%; }
+.svc--1 { min-height: 270px; }
+.svc--2 { min-height: 290px; }
+.svc--3 { min-height: 250px; }
+
+.svc__num { position: absolute; top: 0; display: block; height: 218px; }
+.svc--1 .svc__num { left: 40px; width: 92.5px; }
+.svc--2 .svc__num { left: 2px; width: 146.1px; }
+.svc--3 .svc__num { left: 0; width: 146.1px; }
+
+.svc__title {
+  position: relative; height: 41px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper);
+  border-top: 1.5px solid var(--burgundy-dark); border-bottom: 1.5px solid var(--burgundy-dark);
+  box-shadow: 0 2px 8px 0 #00000033;
+  font-size: 29px; font-weight: 700; white-space: nowrap; color: var(--burgundy);
+}
+.svc--1 .svc__title { margin: 52px 0 0; }
+.svc--2 .svc__title { margin: 46px 0 0; }
+.svc--3 .svc__title { margin: 54px 0 0; width: 100%; }
+
+.svc__text {
+  position: relative; margin: 16px 0 0 178px; max-width: 370px;
+  font-family: var(--font-svc); font-size: 27px; line-height: 30px; color: var(--burgundy);
+}
+
+/* 7. Ομάδα ----------------------------------------------------------------- */
+.team { padding: 48px 56px 64px; display: flex; }
+.team__body {
+  flex: 1; min-width: 0; min-height: calc(100vh - 112px);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 56px;
+}
+.team__band {
+  position: relative; align-self: stretch;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 22px 0; text-align: center;
+}
+.team__band-bg { position: absolute; top: 0; bottom: 0; left: -56px; right: -56px; background: var(--burgundy); opacity: 0.25; }
+.team__band .eyebrow { position: relative; font-weight: 300; }
+.team__band .title { position: relative; line-height: 1.1; }
+.team__role { position: relative; font-size: 14px; color: var(--muted); }
+
+.team__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px 64px; }
+.team__photo { margin: 0; flex: 0 0 auto; position: relative; width: 260px; }
+.team__photo-bg { position: absolute; top: 27px; left: -18px; width: 245px; height: 248px; background: var(--burgundy); opacity: 0.25; }
+.team__photo img { position: relative; display: block; width: 260px; height: auto; }
+.team__bio { flex: 0 1 600px; display: flex; flex-direction: column; gap: 18px; }
+.team__bio p { margin: 0; font-size: 16px; line-height: 1.8; color: var(--text); }
+
+/* 8. Επικοινωνία ----------------------------------------------------------- */
+.contact { min-height: 100vh; display: flex; flex-direction: column; }
+.map { position: relative; height: 560px; background: var(--map-bg); }
+.map iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(1); }
+.contact__info {
+  font-style: normal; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 48px 24px 64px; font-size: 15px; line-height: 1.6; text-align: center;
+}
+.contact__info a { color: var(--burgundy); }
+.contact__info .contact__hours { color: var(--muted); }
+.contact__info .contact__directions { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 9. Responsive (phone) ---------------------------------------------------- */
+@media (max-width: 819px) {
+  /* top bar instead of sidebar */
+  .side {
+    flex: 1 1 100%; max-width: none; min-height: 0;
+    flex-direction: row; justify-content: space-between; align-items: center;
+    padding: 10px 12px 10px 20px; gap: 12px;
+    position: sticky; top: 0; z-index: 40;
+    border-right: none; border-bottom: 1px solid var(--cream);
+  }
+  .lg { width: auto; }
+  .lg-full { display: none; }
+  .lg-mob { display: block; height: 30px; width: auto; }
+  .burger {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; border: none; background: none; color: var(--cream); cursor: pointer;
+  }
+  .sfoot { display: none; }
+  .mnav { display: none; }
+  .mnav.open {
+    display: flex; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; z-index: 39;
+    background: var(--burgundy); justify-content: center; gap: 36px; font-size: 18px;
+  }
+  .hide-m { display: none; }
+
+  /* pages */
+  .main { padding-left: 20px; padding-right: 20px; }
+  .home { min-height: calc(100vh - var(--header-h)); padding: 0; }
+  .contact { padding-left: 0; padding-right: 0; }
+
+  .services__head .title { font-size: 30px; }
+  .svc { min-height: 0; padding-bottom: 36px; }
+  .svc .svc__num { height: 130px; width: auto; }
+  .svc--1 .svc__num { left: 24px; }
+  .svc .svc__title {
+    margin-top: 31px; height: auto; min-height: 34px; padding: 5px 8px;
+    white-space: normal; text-align: center; font-size: 18px; line-height: 1.2;
+  }
+  .svc__text { margin: 12px 0 0 106px; font-size: 17px; line-height: 22px; }
+
+  .team__body { min-height: 0; }
+  .team__photo { margin-top: 0; }
+
+  .map { height: 320px; }
+}
