@@ -1,0 +1,19 @@
+# Main menu. Order here = order on the site.
+# To hide an item, set "hidden: true"; to show it again, remove that line.
+
+- key: home
+  label: ΑΡΧΙΚΗ
+  url: /
+- key: erga
+  label: ΕΡΓΑ
+  url: /erga/
+  hidden: true
+- key: ypiresies
+  label: ΥΠΗΡΕΣΙΕΣ
+  url: /ypiresies/
+- key: omada
+  label: ΟΜΑΔΑ
+  url: /omada/
+- key: epikoinonia
+  label: ΕΠΙΚΟΙΝΩΝΙΑ
+  url: /epikoinonia/

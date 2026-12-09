@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+{% include seo.html %}
+<link rel="icon" href="/favicon.ico?v={{ site.favicon_version }}" sizes="48x48">
+<link rel="icon" href="/favicon-192.png?v={{ site.favicon_version }}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{ site.favicon_version }}">
+<script>try{if(sessionStorage.getItem('lateralis_intro')!=='1')document.documentElement.className+=' intro'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+{%- assign fonts = site.fonts %}
+{%- if page.fonts %}{% assign fonts = page.fonts | concat: site.fonts %}{% endif %}
+<link href="https://fonts.googleapis.com/css2?family={{ fonts | join: '&amp;family=' }}&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<div class="shell">
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <img class="loader__mark" src="/images/loader-mark.svg" alt="">
+      <img class="loader__word" src="/images/loader-word.svg" alt="">
+    </div>
+  </div>
+
+  {% include sidebar.html %}
+
+{{ content }}
+</div>
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

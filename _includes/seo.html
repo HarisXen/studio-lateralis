@@ -1,0 +1,70 @@
+{%- assign b = site.data.business -%}
+{%- assign page_url = page.url | replace: 'index.html', '' | prepend: site.url -%}
+{%- assign share_image = b.share_image | prepend: site.url -%}
+<meta name="description" content="{{ page.description | xml_escape }}">
+<link rel="canonical" href="{{ page_url }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="el_GR">
+<meta property="og:site_name" content="{{ b.name }}">
+<meta property="og:title" content="{{ page.title | xml_escape }}">
+<meta property="og:description" content="{{ page.description | xml_escape }}">
+<meta property="og:url" content="{{ page_url }}">
+<meta property="og:image" content="{{ share_image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="{{ b.address.region_code }}">
+<meta name="geo.placename" content="{{ b.address.city }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{ site.url }}/#lateralis",
+      "name": {{ b.name | jsonify }},
+      "alternateName": {{ b.alternate_names | jsonify }},
+      "description": {{ b.description | jsonify }},
+      "url": "{{ site.url }}/",
+      "logo": "{{ site.url }}/images/logo.svg",
+      "image": "{{ share_image }}",
+      "telephone": {{ b.phone | jsonify }},
+      "email": {{ b.email | jsonify }},
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ b.address.street | jsonify }},
+        "addressLocality": {{ b.address.city | jsonify }},
+        "postalCode": {{ b.address.postal_code | jsonify }},
+        "addressCountry": {{ b.address.country | jsonify }}
+      },
+      "areaServed": {{ b.area_served | jsonify }},
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": {{ b.hours.days | jsonify }},
+        "opens": {{ b.hours.opens | jsonify }},
+        "closes": {{ b.hours.closes | jsonify }}
+      }],
+      "founder": { "@id": "{{ site.url }}/omada/#nefeli-lykka" },
+      "employee": { "@id": "{{ site.url }}/omada/#nefeli-lykka" },
+      "sameAs": [{{ b.instagram_url | jsonify }}],
+      "knowsAbout": {{ b.knows_about | jsonify }}
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/omada/#nefeli-lykka",
+      "name": {{ b.founder.name | jsonify }},
+      "alternateName": {{ b.founder.alternate_names | jsonify }},
+      "jobTitle": {{ b.founder.job_title | jsonify }},
+      "url": "{{ site.url }}/omada/",
+      "image": "{{ site.url }}{{ b.founder.image }}",
+      "alumniOf": {{ b.founder.alumni_of | jsonify }},
+      "worksFor": { "@id": "{{ site.url }}/#lateralis" }
+    }{% if page.url == "/" %},
+    {
+      "@type": "WebSite",
+      "url": "{{ site.url }}/",
+      "name": {{ b.name | jsonify }},
+      "alternateName": "Studio Lateralis",
+      "inLanguage": "el"
+    }{% endif %}
+  ]
+}
+</script>

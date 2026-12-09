@@ -1,0 +1,24 @@
+title: Lateralis
+url: https://studiolateralis.com
+lang: el
+
+# Fonts loaded on every page (Google Fonts "family=" values)
+fonts:
+  - "Noto+Serif+Display:wght@400;500"
+  - "Manrope:wght@300;400;500;600;700"
+
+# Bump this after changing the favicon so browsers fetch the new one
+favicon_version: 2
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github

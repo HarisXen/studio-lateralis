@@ -1,7 +1,11 @@
+---
+layout: null
+sitemap: false
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://studiolateralis.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://studiolateralis.com/ypiresies/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://studiolateralis.com/omada/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://studiolateralis.com/epikoinonia/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+{%- assign pages = site.pages | where_exp: "p", "p.sitemap != false" | where_exp: "p", "p.title" | sort: "url" %}
+{%- for p in pages %}
+  <url><loc>{{ site.url }}{{ p.url | replace: 'index.html', '' }}</loc><changefreq>monthly</changefreq><priority>{% if p.url == "/" %}1.0{% else %}0.8{% endif %}</priority></url>
+{%- endfor %}
 </urlset>
